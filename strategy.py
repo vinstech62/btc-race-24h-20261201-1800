@@ -9,7 +9,7 @@ Why this shape, from the dev window's own bars (1,440 of them):
   three of the four 6-hour blocks. The bot therefore parks most of its
   $1,000 in the market from the first bar and leaves it there.
 - The race needs at least one real trade and the dev gate wants a
-  comfortable trade count, so one small scalp slot ($110) trades a
+  comfortable trade count, so two small scalp slots ($110 each) trade a
   strict breakout rule on top: buy only when the close has jumped >= 25 bps
   in 3 bars (a move that size is rare -- about 1 in 15 bars -- and 1-bar
   returns persist a little, lag-1 autocorrelation +0.12), then exit at
@@ -33,16 +33,19 @@ give the same orders.
 SYMBOL = "CBBTC"
 
 # Money in quote units (micro-USDC): $1 = 1_000_000.
-ANCHOR_USDC = 800_000_000       # $800 parked from the first bar, held to the end
+ANCHOR_USDC = 775_000_000       # $775 parked from the first bar, held to the end
 SLOT_USDC = 110_000_000         # $110 per scalp slot
 SELLABLE_FLOOR = 101_000_000    # $101: only sell a slot while it is worth this
 TRIM_USDC = 108_000_000         # $108 of anchor sold to fund a slot
 TRIM_KEEP_USDC = 150_000_000    # only trim while the anchor is still this big
 MAX_SLIPPAGE_BPS = 200          # fill vs latest close; 1-bar moves peak ~52 bps
 
-# One scalp slot (variant F3: bigger anchor, single slot).
+# Two scalp slots. Same trigger, different take-profit so they do not both
+# exit on the same bar; the second slot banks earlier, the first rides on.
+# $775 anchor leaves $225 cash, so both $110 slots fund at once, no trim.
 SLOTS = (
     {"lookback": 3, "trigger_bps": 25, "take_bps": 100, "stop_bps": 12, "max_age": 60},
+    {"lookback": 3, "trigger_bps": 25, "take_bps": 80, "stop_bps": 12, "max_age": 60},
 )
 
 
