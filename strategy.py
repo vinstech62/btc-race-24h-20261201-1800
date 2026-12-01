@@ -33,19 +33,16 @@ give the same orders.
 SYMBOL = "CBBTC"
 
 # Money in quote units (micro-USDC): $1 = 1_000_000.
-ANCHOR_USDC = 775_000_000       # $775 parked from the first bar, held to the end
+ANCHOR_USDC = 890_000_000       # $890 parked from the first bar, held to the end
 SLOT_USDC = 110_000_000         # $110 per scalp slot
 SELLABLE_FLOOR = 101_000_000    # $101: only sell a slot while it is worth this
 TRIM_USDC = 108_000_000         # $108 of anchor sold to fund a slot
 TRIM_KEEP_USDC = 150_000_000    # only trim while the anchor is still this big
 MAX_SLIPPAGE_BPS = 200          # fill vs latest close; 1-bar moves peak ~52 bps
 
-# Two scalp slots. Same trigger, different take-profit so they do not both
-# exit on the same bar; the second slot banks earlier, the first rides on.
-# $775 anchor leaves $225 cash, so both $110 slots fund at once, no trim.
+# One scalp slot (variant F9: bigger anchor, single slot).
 SLOTS = (
     {"lookback": 3, "trigger_bps": 25, "take_bps": 100, "stop_bps": 12, "max_age": 60},
-    {"lookback": 3, "trigger_bps": 25, "take_bps": 80, "stop_bps": 12, "max_age": 60},
 )
 
 
