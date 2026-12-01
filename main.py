@@ -2,8 +2,11 @@
 
 Reads NDJSON batches (one closed 1-minute cbBTC bar per batch) on stdin and
 answers every batch with exactly one reply echoing its seq. All trading
-logic lives in strategy.py; this file only owns the wire, via the vendored
-kit SDK shim under vendor/ (byte-identical copy, excluded from authorship).
+logic lives in strategy.py: a $890 anchor bought on the first bar and held
+to the end, plus one $110 scalp slot that buys only a >= 25 bps jump over
+3 bars and exits at +100 bps, -12 bps, or after 60 bars. This file only
+owns the wire, via the vendored kit SDK shim under vendor/ (byte-identical
+copy, excluded from authorship).
 
 Run as: python3 -P -s main.py
 """
