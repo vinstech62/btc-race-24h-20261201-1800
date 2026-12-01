@@ -43,8 +43,8 @@ MAX_SLIPPAGE_BPS = 200          # fill vs latest close; 1-bar moves peak ~52 bps
 # Two scalp slots. Same trigger, different take-profit so they do not both
 # exit on the same bar; the second slot banks earlier, the first rides on.
 SLOTS = (
-    {"lookback": 3, "trigger_bps": 25, "take_bps": 100, "stop_bps": 12, "max_age": 40},
-    {"lookback": 3, "trigger_bps": 25, "take_bps": 80, "stop_bps": 12, "max_age": 40},
+    {"lookback": 3, "trigger_bps": 25, "take_bps": 100, "stop_bps": 12, "max_age": 60},
+    {"lookback": 3, "trigger_bps": 25, "take_bps": 80, "stop_bps": 12, "max_age": 60},
 )
 
 
